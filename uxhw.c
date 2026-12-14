@@ -147,7 +147,7 @@ UxHwDoubleDistFromSamples(double * samples, size_t sampleCount)
 	{
 		fprintf(stderr, "UxHwDoubleDistFromSamples: samples is NULL. Returning NAN...\n");
 
-		return NAN;
+		return (double) NAN;
 	}
 
 	const ssize_t randomIndex = randomFromRange(sampleCount);
@@ -156,7 +156,7 @@ UxHwDoubleDistFromSamples(double * samples, size_t sampleCount)
 	{
 		fprintf(stderr, "UxHwDoubleDistFromSamples: sampleCount is 0 or too large. Returning NAN...\n");
 
-		return NAN;
+		return (double) NAN;
 	}
 
 	return samples[randomIndex];
@@ -196,14 +196,14 @@ UxHwDoubleDistFromWeightedSamples(WeightedDoubleSample * samples, size_t weighte
 	{
 		fprintf(stderr, "UxHwDoubleDistFromWeightedSamples: samples is NULL. Returning NAN...\n");
 
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (weightedSampleCount == 0)
 	{
 		fprintf(stderr, "UxHwDoubleDistFromWeightedSamples: weightedSampleCount is 0. Returning NAN...\n");
 
-		return NAN;
+		return (double) NAN;
 	}
 
 	normalizedCumulativeWeights = (double *) malloc(weightedSampleCount * sizeof(double));
@@ -212,7 +212,7 @@ UxHwDoubleDistFromWeightedSamples(WeightedDoubleSample * samples, size_t weighte
 	{
 		fprintf(stderr, "UxHwDoubleDistFromWeightedSamples: malloc failed. Returning NAN...\n");
 
-		return NAN;
+		return (double) NAN;
 	}
 
 	for (size_t ii = 0; ii < weightedSampleCount; ii++)
@@ -222,7 +222,7 @@ UxHwDoubleDistFromWeightedSamples(WeightedDoubleSample * samples, size_t weighte
 			fprintf(stderr, "UxHwDoubleDistFromWeightedSamples: weights must be finite and non-negative. Returning NAN...\n");
 			free(normalizedCumulativeWeights);
 
-			return NAN;
+			return (double) NAN;
 		}
 
 		weightSum += samples[ii].sampleWeight;
@@ -240,7 +240,7 @@ UxHwDoubleDistFromWeightedSamples(WeightedDoubleSample * samples, size_t weighte
 		fprintf(stderr, "UxHwDoubleDistFromWeightedSamples: sum of weights must be positive and finite. Returning NAN...\n");
 		free(normalizedCumulativeWeights);
 
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -337,7 +337,7 @@ UxHwFloatDistFromWeightedSamples(WeightedFloatSample * samples, size_t weightedS
 	{
 		normalizedCumulativeWeights[ii] /= weightSum;
 
-		if (probability < normalizedCumulativeWeights[ii])
+		if (probability < (double) normalizedCumulativeWeights[ii])
 		{
 			index = ii;
 			break;
@@ -410,7 +410,7 @@ UxHwDoubleExponentialDist(double mu)
 {
 	if (mu < 0.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -432,7 +432,7 @@ UxHwDoubleGumbel1Dist(double mu, double beta)
 {
 	if (beta < 0.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (beta == 0.0)
@@ -459,7 +459,7 @@ UxHwDoubleUniformDist(double a, double b)
 {
 	if (a > b)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -483,7 +483,7 @@ UxHwDoubleGaussDist(double mu, double sigma)
 
 	if (sigma < 0.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -509,7 +509,7 @@ UxHwDoubleLogisticDist(double location, double scale)
 
 	if (scale < 0.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -535,7 +535,7 @@ UxHwDoubleLaplaceDist(double mu, double b)
 
 	if (b < 0.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -559,7 +559,7 @@ UxHwDoubleWeibullDist(double k, double lambda)
 {
 	if ((k <= 0.0) || (lambda < 0.0))
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -581,7 +581,7 @@ UxHwDoubleLognormalDist(double mu, double sigma)
 {
 	if (sigma < 0.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -608,7 +608,7 @@ UxHwDoubleBoundedparetoDist(double alpha, double xMin, double xMax)
 	 */
 	if ((alpha <= 0.0) || (xMin <= 0.0) || (xMax <= xMin))
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -665,7 +665,7 @@ UxHwDoubleBetaDist(double a, double b)
 {
 	if ((a <= 0.0) || (b <= 0.0))
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -687,7 +687,7 @@ UxHwDoubleGammaDist(double k, double theta)
 {
 	if ((k <= 0.0) || (theta < 0.0))
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (theta == 0.0)
@@ -714,7 +714,7 @@ UxHwDoubleInverseGammaDist(double alpha, double beta)
 {
 	if ((alpha <= 1.0) || (beta < 0.0))
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (beta == 0.0)
@@ -741,7 +741,7 @@ UxHwDoubleChiSquaredDist(double k)
 {
 	if (k <= 0.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -763,7 +763,7 @@ UxHwDoubleFDist(double d1, double d2)
 {
 	if ((d1 <= 0.0) || (d2 <= 2.0))
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -785,7 +785,7 @@ UxHwDoubleStudentsTDist(double nu)
 {
 	if (nu <= 1.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -809,7 +809,7 @@ UxHwDoubleGEVDist(double xi)
 
 	if (xi >= 1.0)
 	{
-		return NAN;
+		return (double) NAN;
 	}
 
 	if (!gGSLr)
@@ -874,7 +874,7 @@ UxHwFloatMixture(float a, float b, float aScale)
 		initializeGenerators();
 	}
 
-	if (gsl_rng_uniform(gGSLr) < aScale)
+	if (gsl_rng_uniform(gGSLr) < (double) aScale)
 	{
 		return a;
 	}
@@ -1022,7 +1022,7 @@ UxHwDoubleLimitDistributionSupport(double value, double supportMin, double suppo
 		return value;
 	}
 
-	return NAN;
+	return (double) NAN;
 }
 
 float
@@ -1057,7 +1057,7 @@ UxHwDoubleEvaluatePDF(double value, double domainValue)
 {
 	if (value == domainValue)
 	{
-		return INFINITY;
+		return (double) INFINITY;
 	}
 	else
 	{
@@ -1117,7 +1117,7 @@ UxHwDoubleDerivative(double value, double *  variables, const uint8_t *  orders,
 	(void) orders;
 	(void) numberOfVariables;
 
-	return NAN;
+	return (double) NAN;
 }
 
 float
