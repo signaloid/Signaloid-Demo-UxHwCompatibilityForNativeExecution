@@ -33,6 +33,138 @@
 #define SignaloidParticleModifier ""
 
 /*
+ *	The `uncertain` type modifier, its printf length modifier and the
+ *	uncertain math functions. Native execution holds no distributions, so,
+ *	as in the UxHw API without `ENABLE_UNCERTAIN_TYPE_MODIFIER`, `uncertain`
+ *	is empty, `SignaloidUncertainModifier` prints a plain value, and each
+ *	uncertain math function is its <math.h> counterpart.
+ */
+#define SignaloidUncertainModifier ""
+
+#ifndef uncertain
+#define uncertain
+#endif
+
+#include <math.h>
+
+#define strtouf(x, y) strtof(x, y)
+#define strtoud(x, y) strtod(x, y)
+
+#define uacos(x) acos(x)
+#define uacosf(x) acosf(x)
+
+#define uacosh(x) acosh(x)
+#define uacoshf(x) acoshf(x)
+
+#define uasinf(x) asinf(x)
+#define uasin(x) asin(x)
+
+#define uasinhf(x) asinhf(x)
+#define uasinh(x) asinh(x)
+
+#define uatanf(x) atanf(x)
+#define uatan(x) atan(x)
+
+#define uatanhf(x) atanhf(x)
+#define uatanh(x) atanh(x)
+
+#define ucbrtf(x) cbrtf(x)
+#define ucbrt(x) cbrt(x)
+
+#define uceilf(x) ceilf(x)
+#define uceil(x) ceil(x)
+
+#define ucosf(x) cosf(x)
+#define ucos(x) cos(x)
+
+#define ucoshf(x) coshf(x)
+#define ucosh(x) cosh(x)
+
+#define uerff(x) erff(x)
+#define uerf(x) erf(x)
+
+#define uerfcf(x) erfcf(x)
+#define uerfc(x) erfc(x)
+
+#define uexpf(x) expf(x)
+#define uexp(x) exp(x)
+
+#define uexp2f(x) exp2f(x)
+#define uexp2(x) exp2(x)
+
+#define uexpm1f(x) expm1f(x)
+#define uexpm1(x) expm1(x)
+
+#define ufabsf(x) fabsf(x)
+#define ufabs(x) fabs(x)
+
+#define ufloorf(x) floorf(x)
+#define ufloor(x) floor(x)
+
+#define ugammaf(x) gammaf(x)
+#define ugamma(x) gamma(x)
+
+#define ulgammaf(x) lgammaf(x)
+#define ulgamma(x) lgamma(x)
+
+#define ulogf(x) logf(x)
+#define ulog(x) log(x)
+
+#define ulog10f(x) log10f(x)
+#define ulog10(x) log10(x)
+
+#define ulog1pf(x) log1pf(x)
+#define ulog1p(x) log1p(x)
+
+#define ulog2f(x) log2f(x)
+#define ulog2(x) log2(x)
+
+#define ulogbf(x) logbf(x)
+#define ulogb(x) logb(x)
+
+#define unearbyintf(x) nearbyintf(x)
+#define unearbyint(x) nearbyint(x)
+
+#define urintf(x) rintf(x)
+#define urint(x) rint(x)
+
+#define uroundf(x) roundf(x)
+#define uround(x) round(x)
+
+#define usinf(x) sinf(x)
+#define usin(x) sin(x)
+
+#define usinhf(x) sinhf(x)
+#define usinh(x) sinh(x)
+
+#define usqrtf(x) sqrtf(x)
+#define usqrt(x) sqrt(x)
+
+#define utanf(x) tanf(x)
+#define utan(x) tan(x)
+
+#define utanhf(x) tanhf(x)
+#define utanh(x) tanh(x)
+
+#define utgammaf(x) tgammaf(x)
+#define utgamma(x) tgamma(x)
+
+#define utruncf(x) truncf(x)
+#define utrunc(x) trunc(x)
+
+#define uatan2f(x, y) atan2f(x,y)
+#define uatan2(x, y) atan2(x, y)
+
+#define ufmaxf(x, y) fmaxf(x, y)
+#define ufmax(x, y) fmax(x, y)
+
+#define ufminf(x, y) fminf(x, y)
+#define ufmin(x, y) fmin(x, y)
+
+#define upowf(x, y) powf(x, y)
+#define upow(x, y) pow(x, y)
+
+/*
  *	Data structures for specifying a weighted sample
  */
 typedef struct
